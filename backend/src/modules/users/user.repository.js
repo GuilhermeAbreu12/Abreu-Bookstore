@@ -28,3 +28,13 @@ export async function CreateUser(username, email, password){
     }
 }
 
+export async function GetUser(email){
+    try {
+        const user = await prisma.user.findUnique({
+            where: { email: email },
+        });
+        if (user) return user
+    } catch(error){ return error }
+    
+    return false
+}
